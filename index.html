@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draden - Urban Streetwear</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <img src="logo.png" class="logo" onclick="showPage('shop')" alt="Draden">
+
+            <div class="nav-links">
+                <a class="nav-link active" id="shopLink" onclick="showPage('shop')">Shop</a>
+                <a class="nav-link" id="cartLink" onclick="showPage('cart')">Cart</a>
+                <a class="nav-link" id="billingLink" onclick="showPage('billing')">Checkout</a>
+                <a class="nav-link" id="contactLink" onclick="showPage('contact')">Contact</a>
+                <a class="nav-link" id="feedbackLink" onclick="showPage('feedback')">Feedback</a>
+            </div>
+
+            <div class="nav-controls">
+                <button class="cart-btn" onclick="showPage('cart')">
+                    🛒 Cart <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="theme-toggle" onclick="toggleTheme()">
+                    <span id="themeIcon">🌙 Dark</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- SHOP PAGE -->
+        <div id="shopPage" class="page active">
+            <h2>Featured Collection</h2>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+
+        <!-- CART PAGE -->
+        <div id="cartPage" class="page">
+            <h2>Shopping Cart</h2>
+            <div class="cart-section">
+                <div id="cartItems" class="cart-items"></div>
+            </div>
+
+            <div class="total-section">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0.00</span>
+                </div>
+                <div class="total-row final">
+                    <span>Total</span>
+                    <span id="total">₹0.00</span>
+                </div>
+                <button class="continue-btn" onclick="showPage('billing')">Continue to Checkout</button>
+            </div>
+        </div>
+
+        <!-- BILLING PAGE -->
+        <div id="billingPage" class="page">
+            <h2>Checkout</h2>
+            <div class="checkout-summary">
+                <h3>Total Amount: <span id="checkoutTotal">₹0.00</span></h3>
+            </div>
+
+            <div class="payment-section">
+                <h3>Select Payment Method</h3>
+
+                <!-- Card Option -->
+                <label class="payment-option" onclick="togglePaymentDetails('card')">
+                    <input type="radio" name="payment" value="card">
+                    <span class="payment-label">💳 Credit/Debit Card</span>
+                </label>
+                <div id="cardDetails" class="payment-details" style="display: none;">
+                    <div class="form-group">
+                        <input type="text" id="cardNumber" placeholder="Card Number (16 digits)" maxlength="16">
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                        <input type="text" id="cardCvv" placeholder="CVV" maxlength="3">
+                    </div>
+                </div>
+
+                <!-- UPI Option -->
+                <label class="payment-option" onclick="togglePaymentDetails('upi')">
+                    <input type="radio" name="payment" value="upi">
+                    <span class="payment-label">📱 UPI</span>
+                </label>
+                <div id="upiDetails" class="payment-details" style="display: none;">
+                    <div class="form-group">
+                        <input type="text" id="upiId" placeholder="Enter UPI ID (e.g. name@bank)">
+                    </div>
+                </div>
+
+                <!-- COD Option -->
+                <label class="payment-option" onclick="togglePaymentDetails('cod')">
+                    <input type="radio" name="payment" value="cod">
+                    <span class="payment-label">💵 Cash on Delivery</span>
+                </label>
+                <div id="codDetails" class="payment-details" style="display: none;">
+                    <p>Pay with cash when your order arrives at your doorstep.</p>
+                </div>
+            </div>
+
+            <button class="checkout-btn" onclick="completePurchase()">Place Order</button>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contactPage" class="page">
+            <h2>Contact Us</h2>
+            <p>Email: support@fashionhub.com</p>
+            <p>Phone: +91 9876543210</p>
+        </div>
+
+        <!-- FEEDBACK PAGE -->
+        <div id="feedbackPage" class="page">
+            <h2>Customer Feedback</h2>
+            <div class="feedback-container">
+                <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)">
+                    <div class="form-group">
+                        <label for="fbName">Name</label>
+                        <input type="text" id="fbName" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="fbEmail">Email</label>
+                        <input type="email" id="fbEmail" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="fbRating">Rating</label>
+                        <select id="fbRating" required>
+                            <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                            <option value="4">⭐⭐⭐⭐ - Good</option>
+                            <option value="3">⭐⭐⭐ - Average</option>
+                            <option value="2">⭐⭐ - Poor</option>
+                            <option value="1">⭐ - Terrible</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="fbMessage">Message</label>
+                        <textarea id="fbMessage" rows="4" required
+                            placeholder="Tell us about your experience..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn"
+                        style="background: var(--accent); color: white; border: none; padding: 0.7rem; border-radius: 5px; cursor: pointer;">Submit
+                        Feedback</button>
+                </form>
+            </div>
+
+            <h3>Recent Reviews</h3>
+            <div id="reviewsList" class="reviews-grid"></div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+</body>
+
+</html>

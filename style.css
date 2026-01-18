@@ -1,0 +1,249 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-primary: #e7dcdc;
+    --card-bg: #ffffff;
+    --accent: #3d9ce4;
+    --text-primary: #333;
+}
+
+[data-theme="dark"] {
+    --bg-primary: #1a1a2e;
+    --card-bg: #16213e;
+    --accent: #818cf8;
+    --text-primary: #fff;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+}
+
+header {
+    background: var(--card-bg);
+    padding: 1rem 2rem;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    height: 100px;
+    width: auto;
+    cursor: pointer;
+    object-fit: contain;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 10px rgba(61, 156, 228, 0.3));
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.nav-link.active {
+    color: var(--accent);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.product-card {
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.product-img {
+    font-size: 3rem;
+}
+
+.add-to-cart,
+.checkout-btn,
+.continue-btn,
+.theme-toggle {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0.7rem;
+    margin-top: 0.8rem;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.cart-btn {
+    position: relative;
+}
+
+.cart-count {
+    background: red;
+    color: white;
+    border-radius: 50%;
+    padding: 2px 6px;
+    font-size: 12px;
+}
+
+/* Feedback Form Styles */
+.feedback-container {
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+.reviews-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.review-card {
+    background: var(--card-bg);
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: left;
+    border-left: 5px solid var(--accent);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+
+/* Payment Page Styles */
+.checkout-summary {
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    text-align: right;
+    font-size: 1.2rem;
+}
+
+.payment-section {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    background: var(--card-bg);
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.3s;
+}
+
+.payment-option:hover {
+    border-color: var(--accent);
+}
+
+.payment-option input {
+    margin-right: 1rem;
+}
+
+.payment-label {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.payment-details {
+    background: var(--bg-primary);
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    animation: slideDown 0.3s ease-out;
+}
+
+.payment-details input {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 0.5rem;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
